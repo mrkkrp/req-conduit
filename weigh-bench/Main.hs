@@ -13,9 +13,10 @@ import Data.Conduit.Binary qualified as CB
 import Data.Conduit.List qualified as CL
 import Data.Int (Int64)
 import Network.HTTP.Req
-import Network.HTTP.Req.Conduit
 import System.IO.Temp
 import Weigh
+
+import Network.HTTP.Req.Conduit
 
 main :: IO ()
 main = mainWith $ do
