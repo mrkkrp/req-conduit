@@ -1,10 +1,9 @@
 # Req Conduit
 
-[![License BSD3](https://img.shields.io/badge/license-BSD3-brightgreen.svg)](http://opensource.org/licenses/BSD-3-Clause)
+[![License BSD3](https://img.shields.io/badge/license-BSD3-brightgreen.svg)](https://opensource.org/licenses/BSD-3-Clause)
 [![Hackage](https://img.shields.io/hackage/v/req-conduit.svg?style=flat)](https://hackage.haskell.org/package/req-conduit)
-[![Stackage Nightly](http://stackage.org/package/req-conduit/badge/nightly)](http://stackage.org/nightly/package/req-conduit)
-[![Stackage LTS](http://stackage.org/package/req-conduit/badge/lts)](http://stackage.org/lts/package/req-conduit)
-[![CI](https://github.com/mrkkrp/req-conduit/actions/workflows/ci.yaml/badge.svg)](https://github.com/mrkkrp/req-conduit/actions/workflows/ci.yaml)
+[![Stackage Nightly](https://www.stackage.org/package/req-conduit/badge/nightly)](https://www.stackage.org/nightly/package/req-conduit)
+[![Stackage LTS](https://www.stackage.org/package/req-conduit/badge/lts)](https://www.stackage.org/lts/package/req-conduit)
 
 This library extends the functionality of the
 [`req`](https://hackage.haskell.org/package/req) package with
