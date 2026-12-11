@@ -12,6 +12,7 @@ jobs:
   ci:
     uses: mrkkrp/haskell-ci/.github/workflows/haskell-ci.yml@master
     with:
+      run-benchmarks: true
       pre-test-script: |
         docker pull kennethreitz/httpbin
         docker run -p 1234:80 kennethreitz/httpbin &

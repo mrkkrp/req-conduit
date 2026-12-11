@@ -1,0 +1,28 @@
+# The benchmark record. Run with LYNCEUS_ACCEPT=1 to overwrite.
+#
+# compiler    The compiler the benchmarks were built with, which what
+#             they allocate depends on.
+# processor   The processor the instructions were counted on, which
+#             how many there are depends on, or none.
+#
+# Every other line is a benchmark:
+#
+# group         The group of the benchmark.
+# allocated     The bytes it allocates.
+# instructions  The instructions it retires in user space, or - where
+#               they were not counted.
+# benchmark     The name of the benchmark.
+
+compiler ghc 9.14.2
+processor AMD Ryzen AI 9 HX 370 w/ Radeon 890M
+
+# group       allocated  instructions  benchmark
+request        22211016      40672017  1024 chunks
+request          381768        717300  16 chunks
+request        22211016      39136137  empty chunks
+request           35272         82705  no chunks
+request           56928        122332  one chunk
+response       37728800      78086820  1024 chunks
+response         634400       1313574  16 chunks
+response          45600         94493  no chunks
+response          82400        170356  one chunk
