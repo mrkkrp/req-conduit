@@ -18,6 +18,9 @@ synopsis: Conduit helpers for the req HTTP client library
 description: Conduit helpers for the req HTTP client library.
 category: Network, Web, Conduit
 build-type: Simple
+extra-source-files:
+  bench/bench.record
+
 extra-doc-files:
   CHANGELOG.md
   README.md
@@ -39,7 +42,9 @@ common shared
     conduit >=1.3 && <1.4,
     req >=1 && <5,
 
-  ghc-options: -Wall
+  ghc-options:
+    -O2
+    -Wall
 
   if flag(dev)
     ghc-options:
@@ -49,8 +54,6 @@ common shared
       -Wunused-packages
       -haddock
       -Winvalid-haddock
-  else
-    ghc-options: -O2
 
 library
   import: shared
@@ -74,13 +77,17 @@ test-suite httpbin-tests
   if !flag(dev)
     buildable: False
 
-benchmark weigh-bench
+benchmark bench
   import: shared
   type: exitcode-stdio-1.0
   main-is: Main.hs
-  hs-source-dirs: weigh-bench
+  hs-source-dirs: bench
   build-depends:
-    conduit-extra >=1.1.10 && <1.4,
+    http-client >=0.7.16 && <0.8,
+    http-types >=0.8 && <0.13,
+    lynceus >=0.0.1 && <0.1,
     req-conduit,
-    temporary >=1.1 && <1.4,
-    weigh >=0.0.4,
+
+  ghc-options:
+    -rtsopts
+    "-with-rtsopts=-A1g -O1g -C1000 -T"
