@@ -43,9 +43,10 @@ spec = do
       tempi $ \h -> do
         let size :: Int
             size = 10 * 1024 * 1024
-        reqBr GET (httpbin /: "stream-bytes" /~ size) NoReqBody targetPort $ \r ->
-          runConduitRes $
-            responseBodySource r .| CB.sinkHandle h
+        reqBr GET (httpbin /: "stream-bytes" /~ size) NoReqBody targetPort
+          $ \r ->
+            runConduitRes $
+              responseBodySource r .| CB.sinkHandle h
 
 ----------------------------------------------------------------------------
 -- Instances
